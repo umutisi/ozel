@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <title>Animasyonlar Koleksiyonu</title>
+  <link rel="stylesheet" href="https://use.typekit.net/trt3ngp.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1a0d1a 0%, #2b0f2b 100%);
+      color: #ffccff;
+      font-family: Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    /* Animation container styles */
+    .animation-container {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .animation-container.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Navigation buttons */
+    .nav-button {
+      position: fixed;
+      bottom: clamp(20px, 5vh, 30px);
+      width: clamp(60px, 12vw, 80px);
+      height: clamp(60px, 12vw, 80px);
+      border: 3px solid #e91e63;
+      border-radius: 50%;
+      background: rgba(233, 30, 99, 0.2);
+      color: #ffccff;
+      font-size: clamp(18px, 4vw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
+      backdrop-filter: blur(10px);
+      touch-action: manipulation;
+    }
+
+    .nav-button:hover {
+      background: rgba(233, 30, 99, 0.4);
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(233, 30, 99, 0.6);
+    }
+
+    .nav-button.back {
+      left: clamp(20px, 5vw, 30px);
+    }
+
+    .nav-button.forward {
+      right: clamp(20px, 5vw, 30px);
+    }
+
+    .nav-button.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Password Screen Styles */
+    #password-screen {
+      background: linear-gradient(180deg, #1a0d1a 0%, #2b0f2b 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    #loginBox {
+      background: rgba(34, 34, 34, 0.9);
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(233, 30, 99, 0.5);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(233, 30, 99, 0.3);
+      width: 90%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+
+    #loginBox h2 {
+      margin-bottom: 30px;
+      font-size: clamp(24px, 5vw, 32px);
+      color: #e91e63;
+      text-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+    }
+
+    #loginBox input {
+      padding: 15px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 2px solid #e91e63;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      width: 100%;
+      max-width: 250px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    #loginBox input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    #loginBox button {
+      padding: 15px 30px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background: #e91e63;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      min-width: 120px;
+    }
+
+    #loginBox button:hover {
+      background: #d81b60;
+      transform: scale(1.05);
+    }
+
+    #error {
+      color: #ff4444;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    /* Animation 1 - Heart 3D Styles */
+    #animation1 {
+      background: linear-gradient(180deg, #1a0d1a 0%, #2b0f2b 100%);
+    }
+
+    #animation1::before {
+      content: '';
+      position: absolute;
+      border: 6px solid #ff99cc;
+      inset: 1rem;
+      z-index: 100;
+      pointer-events: none;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 153, 204, 0.5);
+    }
+
+    #animation1 h1 {
+      position: absolute;
+      top: 8vh;
+      left: 1rem;
+      right: 1rem;
+      text-align: center;
+      font-family: 'Parisienne', cursive;
+      font-weight: 400;
+      font-size: clamp(2rem, 6vw, 4rem);
+      text-shadow: 0 0 10px rgba(255, 153, 204, 0.7);
+      opacity: 0;
+      animation: fadeIn 2s ease-in forwards 1s;
+      line-height: 1.2;
+    }
+
+    #animation1 .webgl {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      outline: none;
+    }
+
+    #animation1 .play-music {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      height: clamp(60px, 10vh, 80px);
+      width: clamp(60px, 10vh, 80px);
+      transform: translateY(2vh);
+      right: 0;
+      margin: auto;
+      background: transparent;
+      border: 2px solid #ff99cc;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255, 153, 204, 0.4);
+      z-index: 150;
+      touch-action: manipulation;
+    }
+
+    #animation1 .play-music:hover {
+      background: rgba(255, 153, 204, 0.2);
+      box-shadow: 0 0 20px rgba(255, 153, 204, 0.6);
+      transform: translateY(2vh) scale(1.1);
+    }
+
+    #animation1 .play-music svg {
+      width: clamp(24px, 4vh, 32px);
+      fill: #ffccff;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Animation 2 - Flower Garden Styles */
+    #animation2 {
+      background: black;
+    }
+
+    #animation2 canvas {
+      display: block;
+      background: black;
+    }
+
+    /* Animation 3 - Heart Clicking Styles */
+    #animation3 {
+      background: #111;
+    }
+
+    #animation3 .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10;
+    }
+
+    .heart {
+      position: absolute;
+      width: clamp(60px, 15vw, 100px);
+      height: clamp(60px, 15vw, 100px);
+      cursor: pointer;
+      transform-origin: center center;
+      touch-action: manipulation;
+    }
+
+    .love-text {
+      position: fixed;
+      color: #e91e63;
+      font-weight: bold;
+      font-size: clamp(16px, 4vw, 22px);
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 30;
+      text-shadow: 0 0 5px #b4164e, 0 0 10px #b4164e;
+      white-space: nowrap;
+      max-width: clamp(120px, 40vw, 180px);
+      transform: translate(-50%, -50%);
+      animation: fadeOutOpacity 2.5s forwards;
+    }
+
+    @keyframes fadeOutOpacity {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    /* Animation 4 - Poem Styles */
+    #animation4 {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #animation4 .container {
+      position: relative;
+      border: 5px solid #e91e63;
+      border-radius: 20px;
+      padding: clamp(20px, 5vw, 40px) clamp(20px, 8vw, 60px);
+      max-width: min(700px, 90vw);
+      width: 100%;
+      box-shadow: 0 0 20px rgba(233, 30, 99, 0.7);
+      background: #222;
+      z-index: 1;
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+
+    #animation4 .poem {
+      font-size: clamp(16px, 4vw, 24px);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      text-align: left;
+      color: white;
+      min-height: clamp(150px, 30vh, 200px);
+      font-weight: bold;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    .corner-box {
+      position: fixed;
+      width: clamp(80px, 20vw, 150px);
+      height: clamp(80px, 20vw, 150px);
+      background: #e91e63;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: clamp(40px, 12vw, 80px);
+      color: white;
+      z-index: 100;
+      transition: transform 0.3s ease;
+      touch-action: manipulation;
+    }
+
+    .corner-box:hover {
+      transform: scale(1.1);
+    }
+
+    .confetti {
+      position: fixed;
+      font-size: clamp(20px, 5vw, 30px);
+      color: white;
+      opacity: 1;
+      pointer-events: none;
+      animation: explode 800ms forwards ease-out;
+      z-index: 90;
+    }
+
+    @keyframes explode {
+      0% { opacity: 1; transform: translate(0,0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(720deg); }
+    }
+
+    .click-message {
+      position: fixed;
+      color: #e91e63;
+      font-weight: bold;
+      font-size: clamp(24px, 6vw, 40px);
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 200;
+      text-shadow: 0 0 5px #b4164e, 0 0 10px #b4164e;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      animation: fadeOutMoveUp 1.5s ease forwards;
+    }
+
+    @keyframes fadeOutMoveUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -150%) scale(1.5); }
+    }
+
+    /* Mobile-specific optimizations */
+    @media (max-width: 768px) {
+      #animation1::before {
+        inset: 0.5rem;
+        border-width: 4px;
+      }
+
+      #animation1 h1 {
+        top: 5vh;
+        font-size: clamp(1.5rem, 8vw, 3rem);
+      }
+
+      #animation4 .container {
+        margin: 10px;
+        padding: 20px 15px;
+        border-width: 3px;
+      }
+
+      #animation4 .poem {
+        font-size: clamp(14px, 4.5vw, 20px);
+        line-height: 1.8;
+      }
+
+      .corner-box {
+        width: clamp(60px, 18vw, 100px);
+        height: clamp(60px, 18vw, 100px);
+        font-size: clamp(30px, 10vw, 50px);
+      }
+
+      .nav-button {
+        width: clamp(50px, 15vw, 70px);
+        height: clamp(50px, 15vw, 70px);
+        font-size: clamp(16px, 5vw, 20px);
+        bottom: 15px;
+      }
+
+      .nav-button.back {
+        left: 15px;
+      }
+
+      .nav-button.forward {
+        right: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #loginBox {
+        padding: 20px 15px;
+        width: 95%;
+      }
+
+      #loginBox h2 {
+        font-size: clamp(20px, 6vw, 28px);
+        margin-bottom: 20px;
+      }
+
+      #animation4 .poem {
+        font-size: clamp(12px, 5vw, 18px);
+        line-height: 2;
+      }
+
+      .corner-box {
+        width: clamp(50px, 16vw, 80px);
+        height: clamp(50px, 16vw, 80px);
+        font-size: clamp(25px, 8vw, 40px);
+      }
+    }
+
+    /* Landscape mobile optimization */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #animation1 h1 {
+        top: 2vh;
+        font-size: clamp(1.2rem, 4vh, 2rem);
+      }
+
+      #animation4 .container {
+        padding: 15px 20px;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      #animation4 .poem {
+        font-size: clamp(12px, 3vh, 18px);
+        line-height: 1.4;
+        min-height: auto;
+      }
+
+      .corner-box {
+        width: clamp(40px, 8vh, 60px);
+        height: clamp(40px, 8vh, 60px);
+        font-size: clamp(20px, 5vh, 30px);
+      }
+
+      .nav-button {
+        width: clamp(40px, 8vh, 60px);
+        height: clamp(40px, 8vh, 60px);
+        font-size: clamp(14px, 3vh, 18px);
+        bottom: 10px;
+      }
+
+      .nav-button.back {
+        left: 10px;
+      }
+
+      .nav-button.forward {
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Password Screen -->
+<div id="password-screen" class="animation-container active">
+  <div id="loginBox">
+    <h2>GİRİŞ YAP</h2>
+    <input type="password" id="password" placeholder="ŞİFRE...">
+    <button id="login">GİRİŞ</button>
+    <div id="error"></div>
+  </div>
+</div>
+
+<!-- Animation 1: 3D Heart -->
+<div id="animation1" class="animation-container">
+  <canvas class="webgl"></canvas>
+  <h1>hoş geldin birtanem<br>burası sadece bize özel yani sana <br><br><br> bas</h1>
+  <button id="play-music" class="play-music" type="button" aria-label="Play music">
+    <svg fill="currentColor" viewBox="0 0 512 512" width="100" title="music">
+      <path d="M470.38 1.51L150.41 96A32 32 0 0 0 128 126.51v261.41A139 139 0 0 0 96 384c-53 0-96 28.66-96 64s43 64 96 64 96-28.66 96-64V214.32l256-75v184.61a138.4 138.4 0 0 0-32-3.93c-53 0-96 28.66-96 64s43 64 96 64 96-28.65 96-64V32a32 32 0 0 0-41.62-30.49z"/>
+    </svg>
+  </button>
+</div>
+
+<!-- Animation 2: Flower Garden -->
+<div id="animation2" class="animation-container">
+  <canvas id="flowerCanvas"></canvas>
+</div>
+
+<!-- Animation 3: Heart Clicking -->
+<div id="animation3" class="animation-container">
+  <div class="hearts-container" id="hearts"></div>
+</div>
+
+<!-- Animation 4: Poem -->
+<div id="animation4" class="animation-container">
+  <div class="container">
+    <div class="poem" id="poem"></div>
+  </div>
+  <div id="box-topleft" class="corner-box">🎁</div>
+  <div id="box-topright" class="corner-box">🎁</div>
+  <div id="box-bottomleft" class="corner-box">🎁</div>
+  <div id="box-bottomright" class="corner-box">🎁</div>
+</div>
+
+<!-- Navigation Buttons -->
+<button id="backBtn" class="nav-button back hidden">←</button>
+<button id="forwardBtn" class="nav-button forward hidden">→</button>
+
+<!-- Shaders for Animation 1 -->
+<script type="x-shader/x-vertex" id="vertexShader">
+  #define M_PI 3.1415926535897932384626433832795
+  uniform float uTime;
+  uniform float uSize;
+  attribute float aScale;
+  attribute vec3 aColor;
+  attribute float random;
+  attribute float random1;
+  attribute float aSpeed;
+  varying vec3 vColor;
+  varying vec2 vUv;
+
+  void main() {
+    float sign = 2.0 * (step(random, 0.5) - 0.5);
+    float t = sign * mod(-uTime * aSpeed * 0.005 + 10.0 * aSpeed * aSpeed, M_PI);
+    float a = pow(t, 2.0) * pow((t - sign * M_PI), 2.0);
+    float radius = 0.08;
+    vec3 myOffset = vec3(t, 1.0, 0.0);
+    myOffset = vec3(
+      radius * 16.0 * pow(sin(t), 2.0) * sin(t),
+      radius * (13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t)),
+      0.15 * (a * (random1 - 0.5)) * sin(abs(10.0 * (sin(0.2 * uTime + 0.2 * random))) * t)
+    );
+    vec3 displacedPosition = myOffset;
+    vec4 modelPosition = modelMatrix * vec4(displacedPosition.xyz, 1.0);
+
+    vec4 viewPosition = viewMatrix * modelPosition;
+    viewPosition.xyz += position * aScale * uSize * pow(a, 0.5) * 0.5;
+    gl_Position = projectionMatrix * viewPosition;
+
+    vColor = aColor;
+    vUv = uv;
+  }
+</script>
+
+<script type="x-shader/x-fragment" id="fragmentShader">
+  varying vec3 vColor;
+  varying vec2 vUv;
+
+  void main() {
+    vec2 uv = vUv;
+    vec3 color = vColor;
+    float strength = distance(uv, vec2(0.5));
+    strength *= 2.0;
+    strength = 1.0 - strength;
+    gl_FragColor = vec4(strength * color, 1.0);
+  }
+</script>
+
+<script type="x-shader/x-vertex" id="vertexShader1">
+  #define M_PI 3.1415926535897932384626433832795
+  uniform float uTime;
+  uniform float uSize;
+  attribute float aScale;
+  attribute vec3 aColor;
+  attribute float phi;
+  attribute float random;
+  attribute float random1;
+  varying vec3 vColor;
+  varying vec2 vUv;
+
+  void main() {
+    float t = 0.01 * uTime + 12.0;
+    float angle = phi;
+    t = mod((-uTime + 100.0) * 0.06 * random1 + random * 2.0 * M_PI, 2.0 * M_PI);
+    vec3 myOffset = vec3(
+      5.85 * cos(angle * t),
+      2.0 * (t - M_PI),
+      3.0 * sin(angle * t / t)
+    );
+    vec4 modelPosition = modelMatrix * vec4(myOffset, 1.0);
+    vec4 viewPosition = viewMatrix * modelPosition;
+    viewPosition.xyz += position * aScale * uSize;
+    gl_Position = projectionMatrix * viewPosition;
+
+    vColor = aColor;
+    vUv = uv;
+  }
+</script>
+
+<script type="x-shader/x-fragment" id="fragmentShader1">
+  uniform sampler2D uTex;
+  varying vec3 vColor;
+  varying vec2 vUv;
+
+  void main() {
+    vec2 uv = vUv;
+    vec3 color = vColor;
+    float strength = distance(uv, vec2(0.5, 0.65));
+    strength *= 2.0;
+    strength = 1.0 - strength;
+    vec3 texture = texture2D(uTex, uv).rgb;
+    gl_FragColor = vec4(texture * color * (strength + 0.3), 1.0);
+  }
+</script>
+
+<script type="module">
+  import * as THREE from "https://cdn.skypack.dev/three@0.135.0";
+  import { gsap } from "https://cdn.skypack.dev/gsap@3.8.0";
+  import { GLTFLoader } from "https://cdn.skypack.dev/three@0.135.0/examples/jsm/loaders/GLTFLoader";
+
+  // Navigation System
+  let currentAnimation = 0; // 0: password, 1: heart3d, 2: flowers, 3: heartClick, 4: poem
+  let world = null;
+  let flowerAnimation = null;
+  let heartClickAnimation = null;
+  let poemAnimation = null;
+
+  const animations = [
+    'password-screen',
+    'animation1', 
+    'animation2', 
+    'animation3', 
+    'animation4'
+  ];
+
+  const PASSWORD = "0810";
+
+  // Navigation functions
+  function showAnimation(index) {
+    // Stop music if moving away from animation 1
+    if (currentAnimation === 1 && world && world.sound && world.sound.isPlaying) {
+      world.sound.stop();
+      world.isRunning = false;
+    }
+
+    // Hide all animations
+    document.querySelectorAll('.animation-container').forEach(el => {
+      el.classList.remove('active');
+    });
+
+    // Show target animation
+    document.getElementById(animations[index]).classList.add('active');
+    currentAnimation = index;
+
+    // Update navigation buttons
+    updateNavButtons();
+
+    // Initialize animation if needed
+    initializeCurrentAnimation();
+  }
+
+  function updateNavButtons() {
+    const backBtn = document.getElementById('backBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+
+    // Hide buttons for password screen
+    if (currentAnimation === 0) {
+      backBtn.classList.add('hidden');
+      forwardBtn.classList.add('hidden');
+      return;
+    }
+
+    // Show/hide back button
+    if (currentAnimation > 1) {
+      backBtn.classList.remove('hidden');
+    } else {
+      backBtn.classList.add('hidden');
+    }
+
+    // Show/hide forward button
+    if (currentAnimation < animations.length - 1) {
+      forwardBtn.classList.remove('hidden');
+    } else {
+      forwardBtn.classList.add('hidden');
+    }
+
+    // Animation 1: Forward button shows immediately after music starts
+    if (currentAnimation === 1) {
+      // Will be shown when music starts playing
+    }
+  }
+
+  function initializeCurrentAnimation() {
+    switch(currentAnimation) {
+      case 1:
+        if (!world) {
+          world = new World({
+            canvas: document.querySelector("#animation1 canvas.webgl"),
+            cameraPosition: { x: 0, y: 0, z: 4.5 },
+            onMusicStart: () => {
+              // Show forward button immediately when music starts
+              document.getElementById('forwardBtn').classList.remove('hidden');
+            }
+          });
+          world.loop();
+        }
+        break;
+      case 2:
+        if (!flowerAnimation) {
+          flowerAnimation = new FlowerAnimation();
+        }
+        break;
+      case 3:
+        if (!heartClickAnimation) {
+          heartClickAnimation = new HeartClickAnimation();
+        } else {
+          heartClickAnimation.restart();
+        }
+        break;
+      case 4:
+        if (!poemAnimation) {
+          poemAnimation = new PoemAnimation();
+        } else {
+          poemAnimation.restart();
+        }
+        break;
+    }
+  }
+
+  // Password handling
+  document.getElementById('login').onclick = () => {
+    const val = document.getElementById('password').value.trim();
+    const error = document.getElementById('error');
+    error.textContent = "";
+    
+    if(val === PASSWORD){
+      showAnimation(1);
+    } else {
+      error.textContent = "ŞİFRE YANLIŞ!";
+    }
+  };
+
+  document.getElementById('password').addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') {
+      document.getElementById('login').click();
+    }
+  });
+
+  // Navigation button handlers
+  document.getElementById('backBtn').onclick = () => {
+    if (currentAnimation > 1) {
+      showAnimation(currentAnimation - 1);
+    }
+  };
+
+  document.getElementById('forwardBtn').onclick = () => {
+    if (currentAnimation < animations.length - 1) {
+      showAnimation(currentAnimation + 1);
+    }
+  };
+
+  // Animation 1: 3D Heart World Class
+  class World {
+    constructor({
+      canvas,
+      width,
+      height,
+      cameraPosition,
+      fieldOfView = 75,
+      nearPlane = 0.1,
+      farPlane = 100,
+      onMusicStart = null
+    }) {
+      this.onMusicStart = onMusicStart;
+      this.parameters = {
+        count: 1500,
+        max: 12.5 * Math.PI,
+        a: 2,
+        c: 4.5
+      };
+
+      this.textureLoader = new THREE.TextureLoader();
+      this.scene = new THREE.Scene();
+      this.scene.background = new THREE.Color(0x000000);
+      this.clock = new THREE.Clock();
+      this.data = 0;
+      this.time = { current: 0, t0: 0, t1: 0, t: 0, frequency: 0.0005 };
+      this.angle = { x: 0, z: 0 };
+      this.width = width || window.innerWidth;
+      this.height = height || window.innerHeight;
+      this.aspectRatio = this.width / this.height;
+      this.fieldOfView = fieldOfView;
+      
+      this.camera = new THREE.PerspectiveCamera(
+        fieldOfView,
+        this.aspectRatio,
+        nearPlane,
+        farPlane
+      );
+
+      this.camera.position.set(
+        cameraPosition.x,
+        cameraPosition.y,
+        cameraPosition.z
+      );
+
+      this.scene.add(this.camera);
+      this.renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true
+      });
+
+      this.pixelRatio = Math.min(window.devicePixelRatio, 2);
+      this.renderer.setPixelRatio(this.pixelRatio);
+      this.renderer.setSize(this.width, this.height);
+      this.timer = 0;
+      
+      this.addToScene();
+      this.addButton();
+      this.render();
+      this.listenToResize();
+      this.listenToMouseMove();
+    }
+
+    render() {
+      this.renderer.render(this.scene, this.camera);
+      this.composer && this.composer.render();
+    }
+
+    loop() {
+      this.time.elapsed = this.clock.getElapsedTime();
+      this.time.delta = Math.min(
+        60,
+        (this.time.current - this.time.elapsed) * 1000
+      );
+
+      if (this.analyser && this.isRunning) {
+        this.time.t = this.time.elapsed - this.time.t0 + this.time.t1;
+        this.data = this.analyser.getAverageFrequency();
+        this.data *= this.data / 2000;
+        this.angle.x += this.time.delta * 0.001 * 0.63;
+        this.angle.z += this.time.delta * 0.001 * 0.39;
+        
+        const justFinished = this.isRunning && !this.sound.isPlaying;
+        if (justFinished) {
+          this.time.t1 = this.time.t;
+          this.audioBtn.disabled = false;
+          this.isRunning = false;
+          
+          const tl = gsap.timeline();
+          this.angle.x = 0;
+          this.angle.z = 0;
+          
+          tl.to(this.camera.position, {
+            x: 0,
+            z: 4.5,
+            duration: 4,
+            ease: "expo.in"
+          });
+
+          tl.to(this.audioBtn, {
+            opacity: () => 1,
+            duration: 1,
+            ease: "power1.out",
+          });
+        } else {
+          this.camera.position.x = Math.sin(this.angle.x) * this.parameters.a;
+          this.camera.position.z = Math.min(
+            Math.max(Math.cos(this.angle.z) * this.parameters.c, 1.75),
+            6.5
+          );
+        }
+      }
+      
+      this.camera.lookAt(this.scene.position);
+      
+      if (this.heartMaterial) {
+        this.heartMaterial.uniforms.uTime.value +=
+          this.time.delta * this.time.frequency * (1 + this.data * 0.2);
+      }
+      
+      if (this.model) {
+        this.model.rotation.y -= 0.0005 * this.time.delta * (1 + this.data);
+      }
+      
+      if (this.snowMaterial) {
+        this.snowMaterial.uniforms.uTime.value +=
+          this.time.delta * 0.0004 * (1 + this.data);
+      }
+      
+      this.render();
+      this.time.current = this.time.elapsed;
+      requestAnimationFrame(this.loop.bind(this));
+    }
+
+    listenToResize() {
+      window.addEventListener("resize", () => {
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.camera.aspect = this.width / this.height;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(this.width, this.height);
+      });
+    }
+
+    listenToMouseMove() {
+      window.addEventListener("mousemove", e => {
+        const x = e.clientX;
+        const y = e.clientY;
+        gsap.to(this.camera.position, {
+          x: gsap.utils.mapRange(0, window.innerWidth, 0.2, -0.2, x),
+          y: gsap.utils.mapRange(0, window.innerHeight, 0.2, -0.2, -y)
+        });
+      });
+    }
+
+    addHeart() {
+      this.heartMaterial = new THREE.ShaderMaterial({
+        fragmentShader: document.getElementById("fragmentShader").textContent,
+        vertexShader: document.getElementById("vertexShader").textContent,
+        uniforms: {
+          uTime: { value: 0 },
+          uSize: { value: 0.2 },
+          uTex: {
+            value: new THREE.TextureLoader().load(
+              "https://assets.codepen.io/74321/heart.png"
+            )
+          }
+        },
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        transparent: true
+      });
+
+      const count = 3000;
+      const scales = new Float32Array(count * 1);
+      const colors = new Float32Array(count * 3);
+      const speeds = new Float32Array(count);
+      const randoms = new Float32Array(count);
+      const randoms1 = new Float32Array(count);
+      const colorChoices = [
+        "#ff66cc",
+        "#ff99ff",
+        "#ffccff",
+        "#ff3366",
+        "#ffffff"
+      ];
+
+      const squareGeometry = new THREE.PlaneGeometry(1, 1);
+      this.instancedGeometry = new THREE.InstancedBufferGeometry();
+      Object.keys(squareGeometry.attributes).forEach(attr => {
+        this.instancedGeometry.attributes[attr] = squareGeometry.attributes[attr];
+      });
+      this.instancedGeometry.index = squareGeometry.index;
+      this.instancedGeometry.maxInstancedCount = count;
+
+      for (let i = 0; i < count; i++) {
+        const i3 = 3 * i;
+        randoms[i] = Math.random();
+        randoms1[i] = Math.random();
+        scales[i] = Math.random() * 0.35;
+        const colorIndex = Math.floor(Math.random() * colorChoices.length);
+        const color = new THREE.Color(colorChoices[colorIndex]);
+        colors[i3 + 0] = color.r;
+        colors[i3 + 1] = color.g;
+        colors[i3 + 2] = color.b;
+        speeds[i] = Math.random() * this.parameters.max;
+      }
+      
+      this.instancedGeometry.setAttribute(
+        "random",
+        new THREE.InstancedBufferAttribute(randoms, 1, false)
+      );
+      this.instancedGeometry.setAttribute(
+        "random1",
+        new THREE.InstancedBufferAttribute(randoms1, 1, false)
+      );
+      this.instancedGeometry.setAttribute(
+        "aScale",
+        new THREE.InstancedBufferAttribute(scales, 1, false)
+      );
+      this.instancedGeometry.setAttribute(
+        "aSpeed",
+        new THREE.InstancedBufferAttribute(speeds, 1, false)
+      );
+      this.instancedGeometry.setAttribute(
+        "aColor",
+        new THREE.InstancedBufferAttribute(colors, 3, false)
+      );
+
+      this.heart = new THREE.Mesh(this.instancedGeometry, this.heartMaterial);
+      this.scene.add(this.heart);
+    }
+
+    addToScene() {
+      this.addModel();
+      this.addHeart();
+      this.addSnow();
+    }
+
+    async addModel() {
+      this.model = await this.loadObj(
+        "https://assets.codepen.io/74321/heart.glb"
+      );
+      this.model.scale.set(0.001, 0.001, 0.001);
+      this.model.material = new THREE.MeshMatcapMaterial({
+        matcap: this.textureLoader.load(
+          "https://assets.codepen.io/74321/3.png",
+          () => {
+            gsap.to(this.model.scale, {
+              x: 0.25,
+              y: 0.25,
+              z: 0.25,
+              duration: 1.5,
+              ease: "Elastic.easeOut"
+            });
+          }
+        ),
+        color: "#ff3366"
+      });
+      this.scene.add(this.model);
+    }
+
+    addButton() {
+      this.audioBtn = document.querySelector("#play-music");
+      this.audioBtn.addEventListener("click", () => {
+        this.audioBtn.disabled = true;
+        if (this.analyser) {
+          this.sound.play();
+          this.time.t0 = this.time.elapsed;
+          this.data = 0;
+          this.isRunning = true;
+          gsap.to(this.audioBtn, {
+            opacity: 0,
+            duration: 1,
+            ease: "power1.out"
+          });
+          // Show forward button immediately when music starts
+          if (this.onMusicStart) {
+            this.onMusicStart();
+          }
+        } else {
+          this.loadMusic().then(() => {
+            console.log("music loaded");
+          });
+        }
+      });
+    }
+
+    loadObj(path) {
+      const loader = new GLTFLoader();
+      return new Promise(resolve => {
+        loader.load(
+          path,
+          response => {
+            resolve(response.scene.children[0]);
+          },
+          xhr => {},
+          err => {
+            console.log(err);
+          }
+        );
+      });
+    }
+
+    loadMusic() {
+      return new Promise(resolve => {
+        const listener = new THREE.AudioListener();
+        this.camera.add(listener);
+        this.sound = new THREE.Audio(listener);
+        const audioLoader = new THREE.AudioLoader();
+        
+        // Updated to use Melek Mosso's birthday song
+        // Note: You'll need to replace this URL with an actual Melek Mosso birthday song URL
+        // For example: "https://example.com/melek-mosso-birthday-song.mp3"
+        audioLoader.load(
+          "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav", // Placeholder - replace with actual Melek Mosso song
+          buffer => {
+            this.sound.setBuffer(buffer);
+            this.sound.setLoop(false);
+            this.sound.setVolume(0.5);
+            this.sound.play();
+            this.analyser = new THREE.AudioAnalyser(this.sound, 32);
+            const data = this.analyser.getAverageFrequency();
+            this.isRunning = true;
+            this.t0 = this.time.elapsed;
+            
+            // Show forward button immediately when music starts
+            if (this.onMusicStart) {
+              this.onMusicStart();
+            }
+            
+            resolve(data);
+          },
+          progress => {
+            gsap.to(this.audioBtn, {
+              opacity: () => 1 - progress.loaded / progress.total,
+              duration: 1,
+              ease: "power1.out"
+            });
+          },
+          error => {
+            console.log(error);
+            // Fallback to original music if Melek Mosso song fails to load
+            audioLoader.load(
+              "https://assets.codepen.io/74321/ukulele.mp3",
+              buffer => {
+                this.sound.setBuffer(buffer);
+                this.sound.setLoop(false);
+                this.sound.setVolume(0.5);
+                this.sound.play();
+                this.analyser = new THREE.AudioAnalyser(this.sound, 32);
+                const data = this.analyser.getAverageFrequency();
+                this.isRunning = true;
+                this.t0 = this.time.elapsed;
+                
+                if (this.onMusicStart) {
+                  this.onMusicStart();
+                }
+                
+                resolve(data);
+              }
+            );
+          }
+        );
+      });
+    }
+
+    addSnow() {
+      this.snowMaterial = new THREE.ShaderMaterial({
+        fragmentShader: document.getElementById("fragmentShader1").textContent,
+        vertexShader: document.getElementById("vertexShader1").textContent,
+        uniforms: {
+          uTime: { value: 0 },
+          uSize: { value: 0.3 },
+          uTex: {
+            value: new THREE.TextureLoader().load(
+              "https://assets.codepen.io/74321/heart.png"
+            )
+          }
+        },
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        transparent: true
+      });
+
+      const count = 550;
+      const scales = new Float32Array(count * 1);
+      const colors = new Float32Array(count * 3);
+      const phis = new Float32Array(count);
+      const randoms = new Float32Array(count);
+      const randoms1 = new Float32Array(count);
+      const colorChoices = [
+        "#ff66cc",
+        "#ff99ff",
+        "#ffccff",
+        "#ffffff"
+      ];
+
+      const squareGeometry = new THREE.PlaneGeometry(1, 1);
+      this.instancedGeometry2 = new THREE.InstancedBufferGeometry();
+      Object.keys(squareGeometry.attributes).forEach(attr => {
+        this.instancedGeometry2.attributes[attr] = squareGeometry.attributes[attr];
+      });
+      this.instancedGeometry2.index = squareGeometry.index;
+      this.instancedGeometry2.maxInstancedCount = count;
+
+      for (let i = 0; i < count; i++) {
+        const phi = (Math.random() - 0.5) * 10;
+        const i3 = 3 * i;
+        phis[i] = phi;
+        randoms[i] = Math.random();
+        randoms1[i] = Math.random();
+        scales[i] = Math.random() * 0.35;
+        const colorIndex = Math.floor(Math.random() * colorChoices.length);
+        const color = new THREE.Color(colorChoices[colorIndex]);
+        colors[i3 + 0] = color.r;
+        colors[i3 + 1] = color.g;
+        colors[i3 + 2] = color.b;
+      }
+      
+      this.instancedGeometry2.setAttribute(
+        "phi",
+        new THREE.InstancedBufferAttribute(phis, 1, false)
+      );
+      this.instancedGeometry2.setAttribute(
+        "random",
+        new THREE.InstancedBufferAttribute(randoms, 1, false)
+      );
+      this.instancedGeometry2.setAttribute(
+        "random1",
+        new THREE.InstancedBufferAttribute(randoms1, 1, false)
+      );
+      this.instancedGeometry2.setAttribute(
+        "aScale",
+        new THREE.InstancedBufferAttribute(scales, 1, false)
+      );
+      this.instancedGeometry2.setAttribute(
+        "aColor",
+        new THREE.InstancedBufferAttribute(colors, 3, false)
+      );
+
+      this.snow = new THREE.Mesh(this.instancedGeometry2, this.snowMaterial);
+      this.scene.add(this.snow);
+    }
+  }
+
+  // Animation 2: Flower Garden Class
+  class FlowerAnimation {
+    constructor() {
+      this.canvas = document.getElementById('flowerCanvas');
+      this.ctx = this.canvas.getContext('2d');
+      this.init();
+      this.animate();
+    }
+
+    init() {
+      this.resize();
+      this.initializeFlowers();
+      this.setupEventListeners();
+    }
+
+    resize() {
+      this.width = window.innerWidth;
+      this.height = window.innerHeight;
+      this.canvas.width = this.width;
+      this.canvas.height = this.height;
+
+      // Mobile-friendly frame sizing
+      const isMobile = this.width <= 768;
+      this.frameWidth = this.width * (isMobile ? 0.9 : 0.8);
+      this.frameHeight = this.height * (isMobile ? 0.8 : 0.7);
+      this.frameX = (this.width - this.frameWidth) / 2;
+      this.frameY = (this.height - this.frameHeight) / 2;
+    }
+
+    initializeFlowers() {
+      this.flowerSize = 41;
+      this.flowerEmoji = '🌹';
+      this.displayText = "Doğum günün\n\nKutlu olsun\n\nBEDRİYEMMM";
+      this.textFont = "bold 32px serif";
+      this.totalFlowers = 600;
+      this.flowers = [];
+      this.mouseX = -1000;
+      this.mouseY = -1000;
+      this.influenceRadius = 50;
+      this.defaultRadius = 50;
+      this.maxPushSpeed = 25;
+      this.returnSpeed = 0.01;
+      this.textAlpha = 1;
+      this.alphaDirection = 1;
+
+      this.createFlowerImage();
+
+      for(let i = 0; i < this.totalFlowers; i++) {
+        const ox = this.frameX + Math.random() * (this.frameWidth - this.flowerSize);
+        const oy = this.frameY + Math.random() * (this.frameHeight - this.flowerSize);
+        this.flowers.push({ x: ox, y: oy, ox, oy, vx: 0, vy: 0 });
+      }
+    }
+
+    createFlowerImage() {
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = this.flowerSize;
+      offCanvas.height = this.flowerSize;
+      const offCtx = offCanvas.getContext('2d');
+      offCtx.font = `${this.flowerSize}px serif`;
+      offCtx.textBaseline = 'top';
+      offCtx.fillText(this.flowerEmoji, 0, 0);
+      this.petalImage = offCanvas;
+    }
+
+    setupEventListeners() {
+      this.canvas.addEventListener('mousemove', (e) => {
+        this.mouseX = e.clientX;
+        this.mouseY = e.clientY;
+      });
+
+      this.canvas.addEventListener('mousedown', (e) => {
+        if (e.button === 0) this.influenceRadius = 150;
+      });
+
+      this.canvas.addEventListener('mouseup', (e) => {
+        if (e.button === 0) this.influenceRadius = this.defaultRadius;
+      });
+
+      this.canvas.addEventListener('touchstart', (e) => {
+        this.influenceRadius = 50;
+        const touch = e.touches[0];
+        this.mouseX = touch.clientX;
+        this.mouseY = touch.clientY;
+      });
+
+      this.canvas.addEventListener('touchend', () => {
+        this.influenceRadius = this.defaultRadius;
+      });
+
+      this.canvas.addEventListener('touchmove', (e) => {
+        const touch = e.touches[0];
+        this.mouseX = touch.clientX;
+        this.mouseY = touch.clientY;
+      });
+
+      window.addEventListener('resize', () => {
+        this.resize();
+        this.initializeFlowers();
+      });
+    }
+
+    lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    drawRoundedRect(x, y, w, h, r) {
+      this.ctx.beginPath();
+      this.ctx.moveTo(x + r, y);
+      this.ctx.lineTo(x + w - r, y);
+      this.ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      this.ctx.lineTo(x + w, y + h - r);
+      this.ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      this.ctx.lineTo(x + r, y + h);
+      this.ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      this.ctx.lineTo(x, y + r);
+      this.ctx.quadraticCurveTo(x, y, x + r, y);
+      this.ctx.closePath();
+    }
+
+    drawNeonFrame() {
+      this.ctx.save();
+      this.ctx.strokeStyle = 'rgba(0, 255, 100, 0.7)';
+      this.ctx.shadowColor = 'rgba(0, 255, 100, 0.4)';
+      this.ctx.shadowBlur = 16;
+      this.ctx.lineWidth = 4;
+      this.drawRoundedRect(this.frameX, this.frameY, this.frameWidth, this.frameHeight, 30);
+      this.ctx.stroke();
+      this.ctx.restore();
+    }
+
+    drawBackgroundText(alpha) {
+      this.ctx.save();
+      this.ctx.globalAlpha = alpha;
+      // Responsive font size for mobile
+      const isMobile = this.width <= 768;
+      const fontSize = isMobile ? Math.max(16, this.width * 0.04) : 32;
+      this.ctx.font = `bold ${fontSize}px serif`;
+      this.ctx.fillStyle = 'deepskyblue';
+      this.ctx.textAlign = "center";
+      this.ctx.textBaseline = "middle";
+
+      const lines = this.displayText.split('\n');
+      const lineHeight = fontSize * 1.4;
+      const totalHeight = lines.length * lineHeight;
+      const startY = this.frameY + (this.frameHeight - totalHeight) / 2 + lineHeight / 2;
+
+      for (let i = 0; i < lines.length; i++) {
+        this.ctx.fillText(lines[i], this.frameX + this.frameWidth / 2, startY + i * lineHeight);
+      }
+
+      this.ctx.restore();
+    }
+
+    animate() {
+      this.ctx.clearRect(0, 0, this.width, this.height);
+
+      this.textAlpha += this.alphaDirection * 0.008;
+      if (this.textAlpha >= 1) {
+        this.textAlpha = 1;
+        this.alphaDirection = -1;
+      } else if (this.textAlpha <= 0.6) {
+        this.textAlpha = 0.6;
+        this.alphaDirection = 1;
+      }
+
+      this.drawNeonFrame();
+      this.drawBackgroundText(this.textAlpha);
+
+      for (let f of this.flowers) {
+        const dx = f.x - this.mouseX;
+        const dy = f.y - this.mouseY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < this.influenceRadius &&
+            this.mouseX > this.frameX && this.mouseX < this.frameX + this.frameWidth &&
+            this.mouseY > this.frameY && this.mouseY < this.frameY + this.frameHeight) {
+          const pushSpeed = this.maxPushSpeed * (1 - dist / this.influenceRadius);
+          f.vx = this.lerp(f.vx, dx / dist * pushSpeed, 1);
+          f.vy = this.lerp(f.vy, dy / dist * pushSpeed, 1);
+        } else {
+          f.vx = this.lerp(f.vx, (f.ox - f.x) * this.returnSpeed, 0.8);
+          f.vy = this.lerp(f.vy, (f.oy - f.y) * this.returnSpeed, 0.8);
+        }
+
+        f.x += f.vx;
+        f.y += f.vy;
+
+        f.x = Math.min(Math.max(f.x, this.frameX), this.frameX + this.frameWidth - this.flowerSize);
+        f.y = Math.min(Math.max(f.y, this.frameY), this.frameY + this.frameHeight - this.flowerSize);
+
+        this.ctx.drawImage(this.petalImage, f.x, f.y);
+      }
+
+      requestAnimationFrame(() => this.animate());
+    }
+  }
+
+  // Animation 3: Heart Clicking Class
+  class HeartClickAnimation {
+    constructor() {
+      this.heartsContainer = document.getElementById('hearts');
+      this.clickCount = 0;
+      this.heartInterval = null;
+      this.init();
+    }
+
+    init() {
+      this.startHearts();
+    }
+
+    restart() {
+      this.stopHearts();
+      this.clickCount = 0;
+      this.startHearts();
+    }
+
+    createHeart() {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "heart");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      svg.style.top = "0px";
+
+      const path = document.createElementNS(ns, "path");
+      const fillColor = Math.random() < 0.5 ? "#ffffff" : "#e91e63";
+      path.setAttribute("fill", fillColor);
+      path.setAttribute("d", "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+      svg.appendChild(path);
+
+      svg.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.explodeHeart(svg);
+      });
+
+      return svg;
+    }
+
+    createHeartPiece(x, y, color = "#e91e63") {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "heart-piece");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.style.left = `${x}px`;
+      svg.style.top = `${y}px`;
+      svg.style.position = "absolute";
+      svg.style.width = "20px";
+      svg.style.height = "20px";
+      svg.style.pointerEvents = "none";
+
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("fill", color);
+      path.setAttribute("d", "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+
+      svg.appendChild(path);
+      return svg;
+    }
+
+    explodeHeart(heart) {
+      if (heart.dataset.exploding) return;
+      heart.dataset.exploding = "true";
+
+      const oldText = document.querySelector(".love-text");
+      if (oldText) oldText.remove();
+
+      let message = "";
+      switch(this.clickCount) {
+        case 0: message = "SENİ SEVİYORUM"; break;
+        case 1: message = "SENİ ÇOK SEVİYORUM"; break;
+        case 2: message = "SENİ ÇOK ÇOK SEVİYORUM"; break;
+        case 3: message = "BİRTANEM"; break;
+        case 4: message = "SEVGİLİM"; break;
+        case 5: message = "HAYATIMIN ANLAMI"; break;
+        case 6: message = "GÜZELLER GÜZELİ AŞKIM"; break;
+        case 7: message = "DOĞUM GÜNÜN KUTLU OLSUN"; break;
+        case 8: message = "NİCE BERABER SENELERE"; break;
+        case 9: message = "HER ZAMAN MUTLU HUZURLU OLMAN DİLEĞİ İLE"; break;
+        default: message = "GÜZELLER GÜZELİ AŞKIM";
+      }
+      this.clickCount++;
+      if (this.clickCount > 9) this.clickCount = 0;
+
+      const rect = heart.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + window.scrollY + rect.height / 2;
+
+      const loveText = document.createElement("div");
+      loveText.classList.add("love-text");
+      loveText.textContent = message;
+      loveText.style.left = `${centerX}px`;
+      loveText.style.top = `${centerY}px`;
+      document.body.appendChild(loveText);
+
+      heart.remove();
+
+      const pieces = [];
+      const pieceCount = 6;
+      const colors = ["#e91e63", "#ffffff"];
+
+      for(let i = 0; i < pieceCount; i++){
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const piece = this.createHeartPiece(centerX - 10, centerY - 10, color);
+        document.body.appendChild(piece);
+        pieces.push(piece);
+      }
+
+      pieces.forEach((piece, i) => {
+        const angle = (360 / pieceCount) * i;
+        const rad = angle * (Math.PI / 180);
+        const distance = 60;
+        const dx = Math.cos(rad) * distance;
+        const dy = Math.sin(rad) * distance;
+
+        piece.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) scale(1.2)`, opacity: 1 }
+        ], {
+          duration: 300,
+          fill: 'forwards',
+          easing: 'ease-out'
+        });
+
+        setTimeout(() => {
+          piece.animate([
+            { transform: `translate(${dx}px, ${dy}px) scale(1.2)`, opacity: 1 },
+            { transform: 'translate(0, 120px) scale(0.5)', opacity: 0 }
+          ], {
+            duration: 1000,
+            fill: 'forwards',
+            easing: 'ease-in'
+          });
+
+          setTimeout(() => {
+            piece.remove();
+          }, 1100);
+        }, 300);
+      });
+
+      setTimeout(() => {
+        loveText.remove();
+      }, 2500);
+    }
+
+    startHearts() {
+      this.heartsContainer.style.display = "block";
+      this.heartInterval = setInterval(() => {
+        const heart = this.createHeart();
+        this.heartsContainer.appendChild(heart);
+        heart.animate([
+          { transform: 'translateY(0) scale(1)', opacity: 0.9 },
+          { transform: 'translateY(100vh) scale(1.2)', opacity: 0 }
+        ], {
+          duration: 10000,
+          easing: 'linear',
+          fill: 'forwards'
+        });
+        setTimeout(() => heart.remove(), 10000);
+      }, 200);
+    }
+
+    stopHearts() {
+      if (this.heartInterval) clearInterval(this.heartInterval);
+      this.heartsContainer.style.display = "none";
+    }
+  }
+
+  // Animation 4: Poem Class
+  class PoemAnimation {
+    constructor() {
+      this.poemDiv = document.getElementById('poem');
+      this.poemText = `Bahar gibi geldin, gönlümü açtın,
+Ellerim ellerinde huzuru tattım.
+Dertlerim bitti senle tanışınca,
+Rüyalar gerçek oldu aşkınla.
+İçim sevdanla coşuyor her an,
+Yalnızlık kalmadı, sen varsın yanımda.
+En güzel şarkım senin adında,
+Mutluluk seninle hayatımda.`;
+      
+      this.clickOrder = 0;
+      this.messages = ["SEN", "BENİM", "HER ", "ŞEYİMSİN"];
+      this.init();
+    }
+
+    init() {
+      this.typeText(this.poemText, this.poemDiv, 50);
+      this.setupBoxes();
+      this.placeBoxes();
+      window.addEventListener('resize', () => this.placeBoxes());
+    }
+
+    restart() {
+      this.poemDiv.textContent = '';
+      this.clickOrder = 0;
+      document.querySelectorAll('.corner-box').forEach(box => {
+        box.style.visibility = 'visible';
+      });
+      this.typeText(this.poemText, this.poemDiv, 50);
+    }
+
+    async sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async typeText(text, element, delay = 50) {
+      element.textContent = '';
+      for (let i = 0; i < text.length; i++) {
+        element.textContent += text[i];
+        await this.sleep(delay);
+      }
+    }
+
+    placeBoxes() {
+      const container = document.querySelector('#animation4 .container');
+      const poemBox = container.getBoundingClientRect();
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      
+      // Mobile-friendly positioning
+      const isMobile = width <= 768;
+      const boxSize = isMobile ? Math.min(width * 0.18, 100) : 150;
+      const margin = isMobile ? 10 : 20;
+
+      const setPosition = (boxId, targetX, targetY) => {
+        const box = document.getElementById(boxId);
+        box.style.left = `${Math.max(margin, targetX - boxSize/2)}px`;
+        box.style.top = `${Math.max(margin, targetY - boxSize/2)}px`;
+      };
+
+      if (isMobile) {
+        // Mobile: place boxes in corners with safe margins
+        setPosition('box-topleft', boxSize/2 + margin, boxSize/2 + margin);
+        setPosition('box-topright', width - boxSize/2 - margin, boxSize/2 + margin);
+        setPosition('box-bottomleft', boxSize/2 + margin, height - boxSize/2 - margin - 80); // Account for nav buttons
+        setPosition('box-bottomright', width - boxSize/2 - margin, height - boxSize/2 - margin - 80);
+      } else {
+        // Desktop: original positioning
+        setPosition('box-topleft', (poemBox.left) / 2, (poemBox.top) / 2);
+        setPosition('box-topright', (poemBox.right + width) / 2, (poemBox.top) / 2);
+        setPosition('box-bottomleft', (poemBox.left) / 2, (poemBox.bottom + height) / 2);
+        setPosition('box-bottomright', (poemBox.right + width) / 2, (poemBox.bottom + height) / 2);
+      }
+    }
+
+    createConfetti(x, y) {
+      for(let i = 0; i < 20; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.textContent = "🤍";
+        confetti.style.left = x + 'px';
+        confetti.style.top = y + 'px';
+        const dx = (Math.random() - 0.5) * 400 + 'px';
+        const dy = (Math.random() - 0.5) * 400 + 'px';
+        confetti.style.setProperty('--x', dx);
+        confetti.style.setProperty('--y', dy);
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 800);
+      }
+    }
+
+    setupBoxes() {
+      document.querySelectorAll('.corner-box').forEach(box => {
+        box.style.visibility = 'visible';
+
+        box.addEventListener('click', (e) => {
+          const rect = box.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+
+          this.createConfetti(x, y);
+          box.style.visibility = 'hidden';
+
+          const message = this.messages[this.clickOrder];
+          this.clickOrder = (this.clickOrder + 1) % this.messages.length;
+
+          const msgDiv = document.createElement('div');
+          msgDiv.textContent = message;
+          msgDiv.classList.add('click-message');
+          msgDiv.style.left = `${x}px`;
+          msgDiv.style.top = `${y}px`;
+          document.body.appendChild(msgDiv);
+
+          setTimeout(() => {
+            msgDiv.remove();
+          }, 1500);
+        });
+      });
+    }
+  }
+
+  // Initialize the application
+  showAnimation(0);
+</script>
+
+</body>
+</html>
